@@ -1,29 +1,12 @@
-name: Deploy to Firebase Hosting
-
+name: Legacy firebase-deploy.yml - retired
 on:
-  push:
-    branches:
-      - main
   workflow_dispatch:
-
+permissions:
+  contents: read
 jobs:
-  deploy:
+  retired:
+    if: ${{ false }}
     runs-on: ubuntu-latest
+    timeout-minutes: 1
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v3
-
-      - name: Install Dependencies
-        # This tells the robot to enter the functions folder and only install tools
-        working-directory: ./functions
-        run: npm install
-        env:
-          VITE_GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-
-      - name: Deploy to Firebase Hosting
-        uses: FirebaseExtended/action-hosting-deploy@v0
-        with:
-          repoToken: '${{ secrets.GITHUB_TOKEN }}'
-          firebaseServiceAccount: '${{ secrets.FIREBASE_SERVICE_ACCOUNT }}'
-          channelId: live
-          projectId: praehire
+      - run: echo "Replaced by approval-gated Prae release workflows. No deployment or debug rebuild."
