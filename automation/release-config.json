@@ -1,0 +1,8 @@
+{
+  "product": "praehire",
+  "repository": "Jerronce/PraeHire",
+  "sourceBranch": "codex/praehire-web-20261221",
+  "controlCommit": "84c56dc10db93a0d3ad8372675b5792711b5cc20",
+  "productionRequiresOwnerApproval": true,
+  "storeUploadsEnabled": false
+}
