@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign in or create a free account | PraeHire</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<meta name="praehire-safe-free-home" content="verified">
+<style>
+html[data-prae-theme="dark"] { color-scheme:dark; }
+html[data-prae-theme="light"] { color-scheme:light; --bg:#eef4fb; --panel:#fff; --border:#b9cedf; --text:#172d43; --muted:#465e74; --accent:#164d9c; --accent-glow:#91bde283; }
+#praeAppearance { min-height:2.6rem; max-width:6.5rem; font:inherit; font-size:.8rem; padding:.32rem .45rem; border:1px solid #577088; background:#10243a; color:#edf7ff; border-radius:.52rem; }
+#praeAppearance:focus-visible { outline:2px solid #37ba9f; outline-offset:2px; }
+.auth-appearance { display:flex; justify-content:flex-end; align-items:center; margin-bottom:.75rem; }
+html[data-prae-theme="light"] #praeAppearance { color:#1e3650; background:#ffffff; border-color:#a7bfd4; }
+html[data-prae-theme="light"] body { color:#152a40; background:radial-gradient(ellipse at top left,#d9eef2,#eef4fb 66%); }
+html[data-prae-theme="light"] .auth-box { background:#fff; color:#172d43; border-color:#bdd0e0; }
+html[data-prae-theme="light"] .auth-header h1,html[data-prae-theme="light"] .logo-text { color:#142d45; }
+html[data-prae-theme="light"] .auth-header p,html[data-prae-theme="light"] .checkbox-label { color:#405971; }
+html[data-prae-theme="light"] .auth-tabs { background:#e9f1f8; }
+html[data-prae-theme="light"] .tab-btn { color:#315571; }
+html[data-prae-theme="light"] .tab-btn.active { background:#fff; color:#173750; }
+html[data-prae-theme="light"] .auth-box input:not([type=checkbox]) { background:#f4f8fb; color:#183957; border-color:#a4bdd3; }
+html[data-prae-theme="light"] .auth-box input:not([type=checkbox])::placeholder { color:#56708a; }
+html[data-prae-theme="light"] .auth-box .btn-google,html[data-prae-theme="light"] .auth-box .btn-outline { background:#f4f8fb; color:#173954!important; border-color:#a4bdd3; }
+html[data-prae-theme="light"] nav { background:#eef7f8; border-color:#bdd0e0; }
+html[data-prae-theme="light"] nav .logo-container span { color:#173750!important; }
+html[data-prae-theme="light"] nav .nav-links a { color:#294a68; }
+html[data-prae-theme="light"] #career-title,
+html[data-prae-theme="light"] .career-result h2 { color:#112c44; }
+html[data-prae-theme="light"] .career-intro,
+html[data-prae-theme="light"] .career-privacy,
+html[data-prae-theme="light"] .career-status,
+html[data-prae-theme="light"] #careerCopyStatus { color:#375974; }
+html[data-prae-theme="light"] .career-eyebrow { color:#096f5d; }
+html[data-prae-theme="light"] .career-composer,
+html[data-prae-theme="light"] .career-result { background:#fff; border-color:#a8c1d4; box-shadow:0 12px 45px #1c5b7020; }
+html[data-prae-theme="light"] .career-composer label,
+html[data-prae-theme="light"] .career-result label,
+html[data-prae-theme="light"] #homePromptReply { color:#1d3f5f; }
+html[data-prae-theme="light"] .career-start textarea { background:#f2f7fb; color:#172e46; border-color:#a5bbd0; }
+html[data-prae-theme="light"] .career-start textarea::placeholder { color:#526e88; }
+html[data-prae-theme="light"] .career-voice,
+html[data-prae-theme="light"] .career-shortcuts button { background:#e8f2f8; color:#234762; border-color:#a7bfd4; }
+html[data-prae-theme="light"] .career-send { background:#086651; color:#fff; }
+html[data-prae-theme="light"] .career-send:hover { background:#084f41; }
+html[data-prae-theme="light"] .career-start :focus-visible { outline-color:#086651; }
+html[data-prae-theme="light"] .feature-card { background:#fff; color:#1f4364; border-color:#b6ccdb; }
+html[data-prae-theme="light"] .feature-card p { color:#375974; }
+html[data-prae-theme="light"] #features h2,html[data-prae-theme="light"] #pricing h2 { color:#193b58!important; }
+html[data-prae-theme="light"] footer { background:#10243a; color:#f1f6fd; }
+</style>
+<script>
+(function(){
+  const key='praehire-appearance';
+  const choices=['system','light','dark'];
+  const query=window.matchMedia('(prefers-color-scheme: dark)');
+  const root=document.documentElement;
+  let setting='system';
+  try{const saved=localStorage.getItem(key);if(choices.includes(saved))setting=saved;}catch{}
+  const draw=()=>{root.dataset.praeTheme=setting==='system'?(query.matches?'dark':'light'):setting;};
+  draw();
+  const bind=()=>{
+    const select=document.getElementById('praeAppearance');
+    if(!select)return;
+    select.value=setting;select.hidden=false;
+    select.addEventListener('change',()=>{
+      if(!choices.includes(select.value))return;
+      setting=select.value;
+      try{localStorage.setItem(key,setting);}catch{}
+      draw();
+    });
+    query.addEventListener?.('change',()=>{if(setting==='system')draw();});
+    window.addEventListener('storage',e=>{
+      if(e.key!==key&&e.key!==null)return;
+      setting=choices.includes(e.newValue)?e.newValue:'system';select.value=setting;draw();
+    });
+  };
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bind,{once:true});else bind();
+})();
+</script>
+<style>
+.auth-container .auth-box { padding:clamp(16px,4vw,25px); }
+.auth-appearance { margin-bottom:.25rem; }
+.auth-box .auth-header { margin-bottom:.85rem; }
+.auth-box .auth-header .logo { display:flex; justify-content:center; gap:.5rem; margin:0 0 .4rem; }
+.auth-box .auth-header .logo-img { height:44px; width:auto; }
+.auth-box .auth-header h1 { line-height:1.2; font-size:clamp(1.42rem,4.8vw,1.86rem); margin:.4rem 0; }
+.auth-box .auth-header p { margin:.4rem 0; line-height:1.4; }
+.auth-box .auth-tabs,.auth-box .google-signin-button { margin-bottom:.7rem; }
+.auth-box .form-group { margin-bottom:.56rem; }
+.auth-box .back-to-home { margin-top:.6rem!important; }
+.auth-box .back-to-home a { font-size:.8rem!important; }
+html[data-prae-theme="light"] .auth-box .btn-google { color:#153853!important; background:#f4f8fb!important; border:1px solid #a4bdd3; }
+html[data-prae-theme="light"] .auth-box .tab-btn.active { color:#173750!important; background:#fff!important; }
+</style>
+</head>
+<body>
+  <div class="auth-container">
+    <div class="auth-box">
+      <div class="auth-appearance"><select id="praeAppearance" aria-label="Appearance" hidden><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></div>
+      <div class="auth-header">
+        <div class="logo">
+          <span class="logo-icon">
+            <img src="assets/logo.png" alt="PraeHire logo" class="logo-img">
+          </span>
+          <span class="logo-text">PraeHire</span>
+        </div>
+        <h1 id="praeAuthTitle">Sign in to PraeHire</h1>
+        <p id="praeAuthIntro">Continue your job search. No payment is required to sign in.</p>
+      </div>
+
+      <div class="auth-tabs">
+        <button class="tab-btn active" id="loginTab" type="button">Login</button>
+        <button class="tab-btn" id="signupTab" type="button">Sign Up</button>
+      </div>
+
+      <div class="google-signin-button">
+        <button
+          type="button"
+          id="googleSignIn"
+          class="btn-google btn-full"
+          onclick="handleGoogleSignIn()"
+        >
+          Continue with Google
+        </button>
+      </div>
+
+
+
+      <form id="loginForm" class="auth-form">
+        <div class="form-group">
+          <label for="loginEmail">Email</label>
+          <input type="email" id="loginEmail" placeholder="your@email.com" required>
+        </div>
+
+        <div class="form-group">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" placeholder="Enter your password" required>
+        </div>
+
+        <div class="form-options">
+          <label class="checkbox-label">
+            <input type="checkbox" id="rememberMe">
+            Remember me
+          </label>
+          <a href="#" class="forgot-link">Forgot password?</a>
+        </div>
+
+        <button
+          type="submit"
+          class="btn-primary btn-full btn-large"
+          style="background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);"
+        >
+          Sign in
+        </button>
+
+        <div id="loginError" class="error-message" style="color: #ff4d4d; margin-top: 10px; font-size: 13px; text-align: center;"></div>
+      </form>
+
+      <form id="signupForm" class="auth-form" style="display: none;">
+        <div class="form-group">
+          <label for="signupName">Full Name</label>
+          <input type="text" id="signupName" placeholder="John Doe" required>
+        </div>
+
+        <div class="form-group">
+          <label for="signupEmail">Email</label>
+          <input type="email" id="signupEmail" placeholder="your@email.com" required>
+        </div>
+
+        <div class="form-group">
+          <label for="signupPassword">Password</label>
+          <input type="password" id="signupPassword" placeholder="Enter your password" required>
+        </div>
+
+        <div class="form-group">
+          <label for="confirmPassword">Confirm Password</label>
+          <input type="password" id="confirmPassword" placeholder="Confirm password" required>
+        </div>
+
+        <button
+          type="submit"
+          class="btn-primary btn-full btn-large"
+          style="background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);"
+        >
+          Create free account
+        </button>
+
+        <div id="signupError" class="error-message" style="color: #ff4d4d; margin-top: 10px; font-size: 13px; text-align: center;"></div>
+      </form>
+      <div class="back-to-home" style="margin-top: 15px; text-align: center;">
+        <a href="index.html" class="btn-outline" style="text-decoration: none; color: #94a3b8; font-size: 14px;">← Back to Home</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const loginTab = document.getElementById('loginTab');
+    const signupTab = document.getElementById('signupTab');
+    const loginForm = document.getElementById('loginForm');
+    const signupForm = document.getElementById('signupForm');
+
+    // Toggle Tabs
+    loginTab.addEventListener('click', function () {
+      loginForm.style.display = 'block';
+      signupForm.style.display = 'none';
+      loginTab.classList.add('active');
+      document.getElementById('praeAuthTitle').textContent='Sign in to PraeHire';
+      document.getElementById('praeAuthIntro').textContent='Continue your job search. No payment is required to sign in.';
+      signupTab.classList.remove('active');
+    });
+
+    signupTab.addEventListener('click', function () {
+      signupForm.style.display = 'block';
+      loginForm.style.display = 'none';
+      signupTab.classList.add('active');
+      document.getElementById('praeAuthTitle').textContent='Create your free PraeHire account';
+      document.getElementById('praeAuthIntro').textContent='Verify your email and get started. No card needed.';
+      loginTab.classList.remove('active');
+    });
+
+    if (new URLSearchParams(location.search).get('mode') === 'signup') signupTab.click();
+
+    // Form submissions are handled by js/auth.js so Firebase auth can run first.
+  </script>
+  <script type="module" src="js/auth.js"></script>
+<script type="module" src="js/password-controls.mjs"></script></body>
+</html>
