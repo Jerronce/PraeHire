@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PraeHire | Global AI Career Suite</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="assets/logo.png">
+    <style>
+        :root {
+            --bg: #030712;
+            --glass: rgba(255, 255, 255, 0.03);
+            --accent: #3b82f6;
+            --accent-glow: rgba(59, 130, 246, 0.5);
+        }
+
+        body {
+            background-color: var(--bg);
+            background-image: 
+                radial-gradient(circle at 0% 0%, rgba(59, 130, 246, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 100% 100%, rgba(16, 185, 129, 0.1) 0%, transparent 50%);
+            color: #f8fafc;
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo-container img { height: 40px; }
+
+        .nav-links a {
+            color: #94a3b8;
+            text-decoration: none;
+            margin-left: 30px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover { color: #fff; }
+
+        .hero {
+            padding: 100px 8% 60px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: clamp(40px, 8vw, 72px);
+            font-weight: 800;
+            letter-spacing: -2px;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, #fff, #94a3b8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero span {
+            background: linear-gradient(90deg, #3b82f6, #10b981);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            color: #94a3b8;
+            font-size: 18px;
+            max-width: 650px;
+            margin: 0 auto 40px;
+            line-height: 1.6;
+        }
+
+        .btn-main {
+            background: #fff;
+            color: #000;
+            padding: 16px 32px;
+            border-radius: 12px;
+            font-weight: 700;
+            text-decoration: none;
+            box-shadow: 0 0 20px var(--accent-glow);
+            transition: 0.3s;
+        }
+
+        .btn-main:hover { transform: scale(1.05); background: var(--accent); color: #fff; }
+
+        .video-wrapper {
+            max-width: 900px;
+            margin: 60px auto;
+            border-radius: 24px;
+            overflow: hidden;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            background: #000;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            padding: 80px 8%;
+        }
+
+        .feature-card {
+            background: var(--glass);
+            padding: 40px;
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: 0.4s;
+        }
+
+        .feature-card:hover {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: var(--accent);
+            transform: translateY(-10px);
+        }
+
+        .feature-card h3 { color: #fff; margin-bottom: 12px; }
+        .feature-card p { color: #94a3b8; line-height: 1.5; font-size: 15px; }
+
+        .pricing { padding: 100px 8%; text-align: center; }
+
+        .pricing-card {
+            max-width: 450px;
+            margin: 0 auto;
+            background: linear-gradient(180deg, rgba(59, 130, 246, 0.15) 0%, transparent 100%);
+            padding: 60px 40px;
+            border-radius: 32px;
+            border: 1px solid var(--accent);
+            position: relative;
+            box-shadow: 0 0 40px rgba(59, 130, 246, 0.1);
+        }
+
+        .price-tag { font-size: 56px; font-weight: 800; color: #fff; margin: 20px 0; }
+        .price-tag span { font-size: 20px; color: #94a3b8; }
+
+        ul { list-style: none; padding: 0; margin: 30px 0; text-align: left; }
+        li { margin-bottom: 15px; color: #cbd5e1; display: flex; align-items: center; gap: 12px; font-size: 16px; }
+        li::before { content: '✓'; color: #10b981; font-weight: bold; }
+
+        footer {
+            padding: 60px 8%;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(0,0,0,0.3);
+        }
+
+        .footer-grid { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 40px; }
+        .footer-links a { display: block; color: #64748b; text-decoration: none; margin-bottom: 10px; transition: 0.3s; }
+        .footer-links a:hover { color: #fff; }
+        .career-start { width: min(100% - 2rem, 48rem); padding: clamp(2.5rem,6vh,4.5rem) 0 3rem; margin:0 auto; }
+        .career-start * { box-sizing:border-box; }
+        .career-start [hidden] { display:none !important; }
+        .career-eyebrow { color:#7be6cf; letter-spacing:.18em; font-size:.73rem; font-weight:700; margin:0 0 .8rem; }
+        #career-title { color:#f7fbff; font-size:clamp(2rem,5.4vw,3.6rem); line-height:1.08; margin:0 0 .7rem; letter-spacing:-.045em; }
+        .career-intro { color:#b7c6da; max-width:39rem; margin:0 0 1.42rem; line-height:1.55; }
+        .career-composer,.career-result { border:1px solid #34566e; border-radius:1.15rem; background:#0e192b; padding:1rem; box-shadow:0 14px 55px #03071565; }
+        .career-composer label,.career-result label { display:block; color:#e7f1fe; font-size:.84rem; margin-bottom:.5rem; font-weight:650; }
+        .career-composer textarea,.career-result textarea { background:#081424; border:1px solid #27435b; border-radius:.75rem; color:#f1f7ff; padding:.85rem; font:inherit; font-size:1rem; line-height:1.45; width:100%; resize:vertical; min-height:5rem; }
+        .career-composer textarea::placeholder,.career-result textarea::placeholder { color:#9cacc3; opacity:1; }
+        .career-actions { display:flex; align-items:center; flex-wrap:wrap; gap:.6rem; margin-top:.65rem; }
+        .career-start button { cursor:pointer; font:inherit; font-size:.88rem; font-weight:650; border-radius:.7rem; min-height:2.75rem; padding:.55rem .8rem; }
+        .career-send { margin-left:auto; border:0; background:#8df0dc; color:#05271f; }
+        .career-send:hover { background:#adf6e7; } .career-send:disabled { opacity:.65; cursor:wait; }
+        .career-voice,.career-shortcuts button { border:1px solid #3a536a; background:#132438; color:#e4edf7; }
+        .career-voice:hover,.career-shortcuts button:hover { background:#1f354c; }
+        .career-start :focus-visible { outline:2px solid #8df0dc; outline-offset:3px; }
+        .career-shortcuts { display:flex; flex-wrap:wrap; gap:.5rem; margin-top:1rem; }
+        .career-privacy,.career-status,#careerCopyStatus { color:#b2c3d7; line-height:1.5; font-size:.82rem; margin:.8rem 0 0; }
+        .career-status:empty,#careerCopyStatus:empty { display:none; }
+        .career-result { margin-top:1rem; line-height:1.55; }
+        .career-result h2 { color:#eaf5ff; font-size:1.25rem; margin:0 0 .4rem; }
+        .career-result ol { margin:.6rem 0 .9rem; padding-left:1.35rem; }
+        .career-result ol li + li { margin-top:.35rem; }
+        .career-result button { margin-top:.55rem; }
+        #homePromptReply { overflow-wrap:anywhere; white-space:pre-wrap; color:#dbeafa; }
+        .praehire-top-login { white-space:nowrap; }
+        .footer-links { min-width:0; max-width:100%; }
+        .footer-links a { overflow-wrap:anywhere; }
+        @media(max-width:610px) {
+          body nav { padding:.65rem 1rem; gap:.35rem; }
+          .nav-links { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:.35rem; }
+          .nav-links a { margin-left:0; font-size:.8rem; }
+          .nav-links a:not(.praehire-top-login) { display:none; }
+          .career-start { padding-top:2.35rem; }
+        }
+    </style>
+<style>
+html[data-prae-theme="dark"] { color-scheme:dark; }
+html[data-prae-theme="light"] { color-scheme:light; --bg:#eef4fb; --panel:#fff; --border:#b9cedf; --text:#172d43; --muted:#465e74; --accent:#164d9c; --accent-glow:#91bde283; }
+#praeAppearance { min-height:2.6rem; max-width:6.5rem; font:inherit; font-size:.8rem; padding:.32rem .45rem; border:1px solid #577088; background:#10243a; color:#edf7ff; border-radius:.52rem; }
+#praeAppearance:focus-visible { outline:2px solid #37ba9f; outline-offset:2px; }
+.auth-appearance { display:flex; justify-content:flex-end; align-items:center; margin-bottom:.75rem; }
+html[data-prae-theme="light"] #praeAppearance { color:#1e3650; background:#ffffff; border-color:#a7bfd4; }
+html[data-prae-theme="light"] body { color:#152a40; background:radial-gradient(ellipse at top left,#d9eef2,#eef4fb 66%); }
+html[data-prae-theme="light"] .auth-box { background:#fff; color:#172d43; border-color:#bdd0e0; }
+html[data-prae-theme="light"] .auth-header h1,html[data-prae-theme="light"] .logo-text { color:#142d45; }
+html[data-prae-theme="light"] .auth-header p,html[data-prae-theme="light"] .checkbox-label { color:#405971; }
+html[data-prae-theme="light"] .auth-tabs { background:#e9f1f8; }
+html[data-prae-theme="light"] .tab-btn { color:#315571; }
+html[data-prae-theme="light"] .tab-btn.active { background:#fff; color:#173750; }
+html[data-prae-theme="light"] .auth-box input:not([type=checkbox]) { background:#f4f8fb; color:#183957; border-color:#a4bdd3; }
+html[data-prae-theme="light"] .auth-box input:not([type=checkbox])::placeholder { color:#56708a; }
+html[data-prae-theme="light"] .auth-box .btn-google,html[data-prae-theme="light"] .auth-box .btn-outline { background:#f4f8fb; color:#173954!important; border-color:#a4bdd3; }
+html[data-prae-theme="light"] nav { background:#eef7f8; border-color:#bdd0e0; }
+html[data-prae-theme="light"] nav .logo-container span { color:#173750!important; }
+html[data-prae-theme="light"] nav .nav-links a { color:#294a68; }
+html[data-prae-theme="light"] #career-title,
+html[data-prae-theme="light"] .career-result h2 { color:#112c44; }
+html[data-prae-theme="light"] .career-intro,
+html[data-prae-theme="light"] .career-privacy,
+html[data-prae-theme="light"] .career-status,
+html[data-prae-theme="light"] #careerCopyStatus { color:#375974; }
+html[data-prae-theme="light"] .career-eyebrow { color:#096f5d; }
+html[data-prae-theme="light"] .career-composer,
+html[data-prae-theme="light"] .career-result { background:#fff; border-color:#a8c1d4; box-shadow:0 12px 45px #1c5b7020; }
+html[data-prae-theme="light"] .career-composer label,
+html[data-prae-theme="light"] .career-result label,
+html[data-prae-theme="light"] #homePromptReply { color:#1d3f5f; }
+html[data-prae-theme="light"] .career-start textarea { background:#f2f7fb; color:#172e46; border-color:#a5bbd0; }
+html[data-prae-theme="light"] .career-start textarea::placeholder { color:#526e88; }
+html[data-prae-theme="light"] .career-voice,
+html[data-prae-theme="light"] .career-shortcuts button { background:#e8f2f8; color:#234762; border-color:#a7bfd4; }
+html[data-prae-theme="light"] .career-send { background:#086651; color:#fff; }
+html[data-prae-theme="light"] .career-send:hover { background:#084f41; }
+html[data-prae-theme="light"] .career-start :focus-visible { outline-color:#086651; }
+html[data-prae-theme="light"] .feature-card { background:#fff; color:#1f4364; border-color:#b6ccdb; }
+html[data-prae-theme="light"] .feature-card p { color:#375974; }
+html[data-prae-theme="light"] #features h2,html[data-prae-theme="light"] #pricing h2 { color:#193b58!important; }
+html[data-prae-theme="light"] footer { background:#10243a; color:#f1f6fd; }
+</style>
+<script>
+(function(){
+  const key='praehire-appearance';
+  const choices=['system','light','dark'];
+  const query=window.matchMedia('(prefers-color-scheme: dark)');
+  const root=document.documentElement;
+  let setting='system';
+  try{const saved=localStorage.getItem(key);if(choices.includes(saved))setting=saved;}catch{}
+  const draw=()=>{root.dataset.praeTheme=setting==='system'?(query.matches?'dark':'light'):setting;};
+  draw();
+  const bind=()=>{
+    const select=document.getElementById('praeAppearance');
+    if(!select)return;
+    select.value=setting;select.hidden=false;
+    select.addEventListener('change',()=>{
+      if(!choices.includes(select.value))return;
+      setting=select.value;
+      try{localStorage.setItem(key,setting);}catch{}
+      draw();
+    });
+    query.addEventListener?.('change',()=>{if(setting==='system')draw();});
+    window.addEventListener('storage',e=>{
+      if(e.key!==key&&e.key!==null)return;
+      setting=choices.includes(e.newValue)?e.newValue:'system';select.value=setting;draw();
+    });
+  };
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bind,{once:true});else bind();
+})();
+</script>
+<link rel="stylesheet" href="/intro.css"></head>
+<body>
+
+<nav>
+    <div class="logo-container" style="display: flex; align-items: center; gap: 8px;">
+        <img src="assets/logo.png" alt="PraeHire Logo" style="height: 45px; filter: drop-shadow(0 0 8px var(--accent-glow));">
+        <span style="font-size: 22px; font-weight: 800; letter-spacing: -1px; color: #fff;">PraeHire</span>
+    </div>
+    <div class="nav-links"><select id="praeAppearance" aria-label="Appearance" hidden><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select>
+        <a href="#features">Features</a>
+        <a href="#vr">VR Room</a>
+        <a href="#pricing">Pricing</a>
+        <a href="/login" class="btn-main praehire-top-login" style="padding: 10px 16px; font-size: 14px; color:#102238;">Sign in</a>
+    </div>
+</nav>
+
+<main id="career-start" class="career-start" aria-labelledby="career-title">
+  <p class="career-eyebrow">YOUR CAREER WORKSPACE</p>
+  <h1 id="career-title">What are you working on?</h1>
+  <p class="career-intro">Tell PraeHire what you want to do next. Start with your CV, an interview, or your job search.</p>
+  <form class="career-composer" id="careerComposer" autocomplete="off">
+    <label for="homePrompt">Your goal</label>
+    <textarea id="homePrompt" rows="3" maxlength="2000" required aria-describedby="careerPrivacy" placeholder="Help me prepare for a software engineering interview"></textarea>
+    <div class="career-actions">
+      <button id="homePromptVoice" class="career-voice" type="button" hidden>Use voice</button>
+      <button id="homePromptSend" class="career-send" type="submit">Get started <span aria-hidden="true">→</span></button>
+    </div>
+  </form>
+  <div class="career-shortcuts" aria-label="Quick starts">
+    <button type="button" data-career-goal="cv">Improve my CV</button>
+    <button type="button" data-career-goal="interview">Practice an interview</button>
+    <button type="button" data-career-goal="search">Plan my job search</button>
+  </div>
+  <p class="career-privacy" id="careerPrivacy">Use the free exercises below without signing in. Live AI answers are temporarily unavailable. Don’t include private details.</p>
+  <p id="homePromptStatus" class="career-status" role="status"></p>
+  <section class="career-result" id="careerResult" aria-label="Your next steps" aria-live="polite" hidden>
+    <div id="homePromptReply"></div>
+    <label for="careerPractice" id="careerPracticeLabel">Your practice notes</label>
+    <textarea id="careerPractice" rows="3" maxlength="5000" placeholder="Write here to practice. Notes stay on this page."></textarea>
+    <button id="careerCopy" class="career-voice" type="button">Copy my notes</button>
+    <p id="careerCopyStatus" role="status"></p>
+  </section>
+</main>
+
+<script>
+(function(){
+  const form=document.getElementById('careerComposer');
+  const ta=document.getElementById('homePrompt');
+  const send=document.getElementById('homePromptSend');
+  const voice=document.getElementById('homePromptVoice');
+  const reply=document.getElementById('homePromptReply');
+  const status=document.getElementById('homePromptStatus');
+  const result=document.getElementById('careerResult');
+  const privacy=document.getElementById('careerPrivacy');
+  const practice=document.getElementById('careerPractice');
+  const label=document.getElementById('careerPracticeLabel');
+  const copy=document.getElementById('careerCopy');
+  const copyStatus=document.getElementById('careerCopyStatus');
+  const exercises={
+    cv:{prompt:'Help me improve my CV',heading:'Make one CV bullet stronger',label:'Rewrite a bullet',hint:'I improved [what] by [what you did], which led to [result].',
+      tasks:['Pick one responsibility that fits the job you want.','Start with a clear action: built, fixed, led, reduced, or shipped.','Add a real result. If you have a number, say what it measures. Never invent one.']},
+    interview:{prompt:'Help me practice an interview',heading:'Practice an interview answer',label:'Write a 60-second answer',hint:'Situation → Task → Action → Result',
+      tasks:['Answer this: Tell me about a time you solved a difficult problem.','Say what was at stake and what you personally did.','Close with what changed and what you learned. Read it aloud once.']},
+    search:{prompt:'Help me plan my job search',heading:'Choose your next application',label:'Make your application plan',hint:'Target role / one relevant skill / one action today',
+      tasks:['Pick one role and one kind of company.','Choose one live posting and underline its three most important requirements.','Collect examples that prove two of those skills, then tailor your application.']},
+    general:{prompt:'',heading:'Turn your goal into a next step',label:'Write one action you can finish today',hint:'My goal / what I already have / my first action',
+      tasks:['Write one result you want, not everything you want to do.','List one resource, skill, or example you already have.','Choose the smallest step that takes less than 30 minutes.']}
+  };
+  function guessGoal(value){
+    if(/\b(interview|behavio[u]?ral|mock)\b/i.test(value))return 'interview';
+    if(/\b(cv|resume|résumé|bullet|cover letter)\b/i.test(value))return 'cv';
+    if(/\b(job|search|apply|application|vacancy|career plan)\b/i.test(value))return 'search';
+    return 'general';
+  }
+  function showExercise(key){
+    const exercise=exercises[key]||exercises.general;
+    const title=document.createElement('h2');title.textContent=exercise.heading;
+    const steps=document.createElement('ol');
+    for(const description of exercise.tasks){const li=document.createElement('li');li.textContent=description;steps.append(li);}
+    reply.replaceChildren(title,steps);
+    label.textContent=exercise.label;practice.placeholder=exercise.hint;
+    label.hidden=practice.hidden=copy.hidden=false;copyStatus.textContent='';
+    result.hidden=false;status.textContent='Exercise ready below.';
+  }
+  function secureEndpoint(){
+    const path=document.querySelector('meta[name="praehire-prompt-endpoint"]')?.content;
+    try{
+      if(!path?.startsWith('/')||path.startsWith('//'))return null;
+      const target=new URL(path,location.origin);
+      return target.origin===location.origin&&target.protocol==='https:'&&!target.search&&!target.hash?target:null;
+    }catch{return null;}
+  }
+  if(secureEndpoint()) privacy.textContent='Exercises are free without sign-in. Sign in with a verified account for AI. Don’t include private details.';
+  async function run(){
+    const prompt=(ta.value||'').trim();
+    if(!prompt || prompt.length>2000){status.textContent='Enter a goal up to 2,000 characters.';return;}
+    if(send.disabled)return;
+    const target=secureEndpoint();
+    // No configured AI: run a useful, explicitly local exercise. No auth request, storage or network.
+    if(!target){showExercise(guessGoal(prompt));return;}
+    send.disabled=true;
+    try{
+      const {auth}=await import('./js/firebase-config.js');
+      if(typeof auth.authStateReady==='function')await auth.authStateReady();
+      const user=auth.currentUser;
+      if(!user?.emailVerified){showExercise(guessGoal(prompt));status.textContent='Sign in with a verified account to use AI. You can use this exercise now.';return;}
+      const token=await user.getIdToken();
+      if(auth.currentUser!==user || !user.emailVerified || !token)return;
+      status.textContent='Thinking…';
+      const response=await fetch(target.href,{method:'POST',redirect:'error',headers:{
+        'Content-Type':'application/json','Authorization':'Bearer '+token
+      },body:JSON.stringify({prompt})});
+      if(auth.currentUser!==user || !user.emailVerified){status.textContent='Sign in again to continue.';return;}
+      if(response.status===429){status.textContent='Prompt limit reached.';return;}
+      if(!response.ok || !response.headers.get('content-type')?.includes('application/json'))throw Error();
+      const data=await response.json();
+      if(auth.currentUser!==user || !user.emailVerified){status.textContent='Sign in again to continue.';return;}
+      if(typeof data?.reply!=='string' || !data.reply.trim() || data.reply.length>12000)throw Error();
+      reply.textContent=data.reply.trim();
+      label.hidden=practice.hidden=copy.hidden=true;copyStatus.textContent='';
+      result.hidden=false;status.textContent='';
+    }catch{showExercise(guessGoal(prompt));status.textContent='AI is temporarily unavailable. You can use this exercise now.';}
+    finally{send.disabled=false;}
+  }
+  form.addEventListener('submit',e=>{e.preventDefault();void run();});
+  ta.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();form.requestSubmit();}});
+  for(const button of document.querySelectorAll('[data-career-goal]')){
+    const key=button.dataset.careerGoal;
+    if(!Object.hasOwn(exercises,key))continue;
+    button.addEventListener('click',()=>{ta.value=exercises[key].prompt;showExercise(key);});
+  }
+  copy.addEventListener('click',async()=>{
+    if(!practice.value.trim()){copyStatus.textContent='Write a note before copying.';return;}
+    try{await navigator.clipboard.writeText(practice.value);copyStatus.textContent='Notes copied.';}
+    catch{practice.focus();practice.select();copyStatus.textContent='Notes selected. You can copy them manually.';}
+  });
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(SR){
+    const rec=new SR();voice.hidden=false;rec.lang='en-US';rec.interimResults=false;
+    rec.onresult=e=>{ta.value=String(e.results[0][0].transcript||'').slice(0,2000);status.textContent='Voice entered. Review it before continuing.';};
+    rec.onerror=()=>{status.textContent='Voice is unavailable. You can still type.';};
+    voice.addEventListener('click',()=>{try{rec.start();status.textContent='Listening with your browser…';}catch{status.textContent='Voice is unavailable. You can still type.';}});
+  }
+})();
+</script>
+
+<section class="video-wrapper">
+    <video width="100%" controls poster="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&q=80&w=1000">
+        <source src="assets/demo.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+</section>
+
+<section id="features" class="features">
+    <div class="feature-card">
+        <h3>AI Resume Re-Engineering</h3>
+        <p>Go beyond simple tailoring. Our engine reconstructs your CV for 100% ATS compatibility and maximum impact for global hiring managers.</p>
+    </div>
+    <div class="feature-card">
+        <h3>4-Week Skill Roadmap</h3>
+        <p>Get a visual match score and a step-by-step learning plan to bridge the gap between your current skills and your dream job.</p>
+    </div>
+    <div class="feature-card">
+        <h3>Mock Technical Interviews</h3>
+        <p>Rehearse with an AI that knows your career history. Practice tough technical questions and get instant feedback on your pitch.</p>
+    </div>
+    <div class="feature-card" id="vr">
+        <h3>Virtual Interview Room</h3>
+        <p>Step into a virtual interview room from any phone, tablet or headset. It works as a split-screen view for a cardboard or phone headset, as a single view on a normal screen, and it can also start a real WebXR session on a compatible headset. It has gyroscope look, voice answers, and a one-tap exit back to the ordinary screen.</p>
+        <a href="interview.html?vr=1" class="btn-main" style="display: inline-block; margin-top: 18px; padding: 12px 22px; font-size: 14px;">Open the VR Room</a>
+    </div>
+    <div class="feature-card">
+        <h3>AI Cover Letter Suite</h3>
+        <p>Generate high-conversion, personalized cover letters in seconds. Every application deserves a world-class introduction.</p>
+    </div>
+</section>
+
+<section id="pricing" class="pricing">
+    <div class="pricing-card">
+        <div style="background: var(--accent); color: white; padding: 4px 12px; border-radius: 20px; display: inline-block; font-size: 12px; font-weight: 800; margin-bottom: 10px;">GLOBAL PRO ACCESS</div>
+        <h3>The Professional Suite</h3>
+        <div class="price-tag">$9 <span>/month</span></div>
+        <p style="color: #94a3b8; font-size: 14px; margin-bottom: 20px;">PraeHire Pro. Free users can still try the platform with fair limits.</p>
+        <ul>
+            <li>100 resume packages monthly</li>
+            <li>300 mock interview replies monthly</li>
+            <li>AI Resume Re-Engineering</li>
+            <li>4-Week Skill Roadmap</li>
+            <li>Mock Technical Interviews</li>
+            <li>AI Cover Letter Suite</li>
+        </ul>
+        <p style="color: #94a3b8; font-size: 14px; margin-bottom: 20px;">Prae Ecosystem Pass is $39/month and unlocks PraeHire, Farad AI and PraChat.</p>
+        <a href="login.html" class="btn-main" style="display: block; background: var(--accent); color: white;">Start Free</a>
+    </div>
+</section>
+
+<footer>
+    <div class="footer-grid">
+        <div>
+            <img src="assets/logo.png" height="30" alt="PraeHire" style="filter: brightness(0) invert(1);">
+            <p style="font-size: 13px; margin-top: 15px; color: #64748b;">© 2026 Prae Technologies.<br>Built by Jeremiah Adedurin.</p>
+        </div>
+        <div class="footer-links">
+            <strong>Product</strong>
+            <a href="#features">Features</a>
+            <a href="#pricing">Pricing</a>
+        </div>
+        <div class="footer-links">
+            <strong>Company</strong>
+            <a href="about.html">About Founder</a>
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="terms.html">Terms of Service</a>
+            <a href="refund.html">Refund Policy</a>
+        </div>
+    </div>
+</footer>
+
+<script type="module">import {wireIntroForm} from "/js/intro.mjs";import {auth} from "/js/firebase-config.js";import {onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";if(typeof auth.authStateReady==="function")await auth.authStateReady();onAuthStateChanged(auth,()=>window.dispatchEvent(new Event("prae-account-change")));wireIntroForm(document.querySelector("#careerComposer"),{product:"praehire",signedIn:()=>Boolean(auth.currentUser),signIn:()=>location.assign("/login.html")});</script></body>
+</html>
