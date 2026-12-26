@@ -1,6 +1,6 @@
 # PraeHire
 
-AI career tools at [praehire.com](https://praehire.com), part of [Prae Technologies](https://praetechnologies.online), the public brand of Prae Automation Systems.
+AI career tools at [praehire.com](https://praehire.com), part of [Prae Autonomous Systems](https://praetechnologies.online).
 
 Customer support: [support@praetechnologies.online](mailto:support@praetechnologies.online). Product correspondence: [praehire@praetechnologies.online](mailto:praehire@praetechnologies.online).
 
